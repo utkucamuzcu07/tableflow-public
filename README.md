@@ -10,6 +10,14 @@ Ziyaretçiler ürünleri kategorilere göre inceleyebilir, fiyat ve boyları gö
 
 Railway sürümünde menü ve iletişim kayıtları kalıcı SQLite diskinde tutulur. GitHub Pages sürümünde menü statik olarak yayımlanır ve iletişim formu ziyaretçinin e-posta uygulamasını açar. Yayın ve yönetim adımları [Railway rehberinde](site/DEPLOY.md) bulunur.
 
+## Özellikler
+
+- Kategoriye göre süzme, Türkçe karakterlere duyarsız arama ve boya göre fiyat
+- Masaüstü ve mobil uyumlu tasarım
+- SQLite'a kaydedilen iletişim formu, ziyaretçi başına 10 dakikada en fazla 5 mesaj
+- Güvenlik başlıkları, gzip sıkıştırma ve ETag ile önbellek doğrulama
+- Ek paket gerektirmeyen Node.js sunucusu
+
 ## Yerelde çalıştırma
 
 Node.js 24 veya üstü gerekir. Ek paket kurulumu gerekmez.
@@ -36,23 +44,36 @@ Site http://127.0.0.1:3000 adresinde açılır. Menü ve iletişim kayıtları v
 
 ## Test ve yayın
 
-    npm run test:site
-    npm run test:browser
-    npm run build:site
+| Komut | Ne yapar |
+| --- | --- |
+| `npm run test:site` | Sunucu, menü ve iletişim formu testleri |
+| `npm run test:browser` | Chrome ile masaüstü ve mobil arayüz testleri |
+| `npm test` | Masa ve kasa uygulamasının testleri |
+| `npm run build:site` | Statik siteyi `docs/` klasörüne üretir |
+| `npm run build:demo` | Masa ve kasa demosunu `docs/demo/` klasörüne üretir |
 
 Tarayıcı testi yerel Chrome ve geçici bir SQLite veritabanı kullanır. Chrome farklı konumdaysa `CHROME_PATH` değişkenini ayarlayın. `TABLEFLOW_URL` verilirse belirtilen sitede yalnızca okuma amaçlı tarayıcı akışları çalışır.
 
-Statik site `docs/` klasörüne üretilir. SQLite kullanan sunucu için [yayın rehberi](site/DEPLOY.md) ve Dockerfile bulunur.
+GitHub Pages `docs/` klasörünü yayımlar. `site/public/` veya kök dizindeki uygulama değiştiğinde ilgili derleme komutunu çalıştırıp çıktıyı da commit edin. SQLite kullanan sunucu için [yayın rehberi](site/DEPLOY.md) ve Dockerfile bulunur.
 
 ## Önceki uygulama
 
-Masa, garson ve kasa akışlarını içeren yerel uygulamayı `npm start` ile çalıştırabilirsiniz. Testleri `npm test`, portföy demosu üretimini `npm run build:demo` ile çalıştırın.
+Masa, garson ve kasa akışlarını içeren yerel uygulamayı `npm start` ile çalıştırabilirsiniz. Müşteri ekranı http://127.0.0.1:3000/?table=1, personel ekranı http://127.0.0.1:3000/?staff=1 adresindedir. Gerçek kullanımda personel şifresini `STAFF_PASSWORD` ile belirleyin.
 
 ![Müşteri menüsü](docs/screenshots/customer.png)
 
 ![Kasa paneli](docs/screenshots/cashier.png)
 
 ![Masa QR](docs/screenshots/table-qr.png)
+
+## Proje yapısı
+
+| Yol | İçerik |
+| --- | --- |
+| `site/` | Web sitesi sunucusu, veritabanı ve arayüz |
+| `docs/` | GitHub Pages çıktısı |
+| `server.cjs`, `app.js` | Masa ve kasa uygulaması |
+| `demo/`, `scripts/` | Demo kaynakları, derleme ve tarayıcı testi |
 
 ## Lisans
 
