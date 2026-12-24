@@ -10,6 +10,7 @@
     "start": "node server.cjs",
     "lan": "node lan.cjs",
     "demo": "node sunum.cjs",
-    "test": "node test-server.cjs && node test-recovery.cjs"
+    "test": "node test-server.cjs && node test-recovery.cjs",
+    "build:demo": "node scripts/build-demo.cjs"
   }
 }
