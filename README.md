@@ -10,6 +10,8 @@ Ziyaretçiler ürünleri kategorilere göre inceleyebilir, fiyat ve boyları gö
 
 Railway sürümünde menü ve iletişim kayıtları kalıcı SQLite diskinde tutulur. GitHub Pages sürümünde menü statik olarak yayımlanır ve iletişim formu ziyaretçinin e-posta uygulamasını açar. Yayın ve yönetim adımları [Railway rehberinde](site/DEPLOY.md) bulunur.
 
+GitHub Pages bu depodaki son sürümü otomatik yayımlar. Railway ayrıca güncellenir, bu nedenle son değişiklikler orada daha geç görünebilir.
+
 ## Özellikler
 
 - Kategoriye göre süzme, Türkçe karakterlere duyarsız arama ve boya göre fiyat
