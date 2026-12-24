@@ -1,0 +1,15 @@
+{
+  "name": "tableflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QR menü ve restoran masa yönetimi",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "lan": "node lan.cjs",
+    "demo": "node sunum.cjs",
+    "test": "node test-server.cjs && node test-recovery.cjs"
+  }
+}

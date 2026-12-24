@@ -1,0 +1,12 @@
+node_modules/
+runtime/
+data.json
+menu-config.json
+sunum-data.json
+sunum-menu-config.json
+isletme-ayarlari.json
+assets/custom-*
+*.tmp
+*.log
+.env
+tableflow-yedek-*.json
