@@ -26,7 +26,7 @@ Site http://127.0.0.1:3000 adresinde açılır. Menü ve iletişim kayıtları v
 
 İlk komut menüyü JSON olarak dışa aktarır. İkinci komut menüyü günceller ve iletişim kayıtlarını korur. Üçüncü komut gelen mesajları listeler. Komutları sunucuyla aynı `DB_PATH` değeriyle çalıştırın.
 
-Örnek menü fiyatları gösterim amaçlıdır. İletişim adresi `site/public/site-config.json` dosyasından düzenlenir.
+Örnek menü fiyatları gösterim amaçlıdır. Gerçek fiyatlar içe aktarıldığında `site/public/index.html` içindeki `menu-notice` notunu güncelleyin. İletişim adresi `site/public/site-config.json` dosyasından düzenlenir.
 
 ### Web sitesi görünümü
 
