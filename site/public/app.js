@@ -138,7 +138,7 @@ function renderProducts() {
       '<div class="product-body"><p class="product-category">' + escapeHtml(g.category) + '</p><h3>' +
       escapeHtml(g.name) + '</h3><p class="product-description">' + escapeHtml(p.description) + '</p>' +
       '<div class="product-bottom"><span class="product-price">' + money(p.price) + '</span>' +
-      '<div class="sizes" aria-label="' + escapeHtml(g.name) + ' boyları">' + g.variants.map((v,k) =>
+      '<div class="sizes" role="group" aria-label="' + escapeHtml(g.name) + ' boyları">' + g.variants.map((v,k) =>
         '<button type="button" class="size" data-group="' + i + '" data-variant="' + k +
         '" aria-pressed="' + (k === 0) + '">' + escapeHtml(v.size || 'Standart') + '</button>').join('') +
       '</div></div></div></article>';
@@ -252,13 +252,15 @@ $('#contact-form').addEventListener('submit', async event => {
   }
   button.disabled = true; status.textContent = 'Mesaj gönderiliyor…';
   try {
-    const response = await fetch('./api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields) });
-    const data = await response.json();
-    if (!response.ok || !data.ok) throw Error(data.error || 'Mesaj gönderilemedi.');
+    let response, data = {};
+    try { response = await fetch('./api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields) }); }
+    catch { throw Error('Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.'); }
+    try { data = await response.json(); } catch {}
+    if (!response.ok || !data.ok) throw Error(data.error || 'Mesaj şu anda gönderilemedi. Lütfen biraz sonra tekrar deneyin.');
     status.dataset.kind = 'success'; status.textContent = 'Mesajınız kaydedildi. Teşekkürler!';
     form.reset();
   } catch (error) {
-    status.dataset.kind = 'error'; status.textContent = error.message || 'Bağlantı kurulamadı. Lütfen tekrar deneyin.';
+    status.dataset.kind = 'error'; status.textContent = error.message;
   } finally { button.disabled = false; }
 });
 

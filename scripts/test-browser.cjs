@@ -89,6 +89,15 @@ async function wait(fn) {
       try { assert.equal(db.contacts().length, 1); }
       finally { db.close(); }
       console.log('Form ve geçici SQLite kaydı doğrulandı.');
+      for (const [stub, expected] of [
+        ['() => Promise.reject(new TypeError("Failed to fetch"))', /Bağlantı kurulamadı/],
+        ['() => Promise.resolve(new Response("<html>", { status: 502 }))', /gönderilemedi/]
+      ]) {
+        await ev('window.fetch=' + stub + ';f.elements.name.value="Test";f.elements.email.value="test@example.com";f.elements.message.value="Geçici iletişim testi.";f.requestSubmit();');
+        await wait(() => ev('document.querySelector("#form-status").dataset.kind === "error"'));
+        assert.match(await ev('document.querySelector("#form-status").textContent'), expected);
+        await ev('document.querySelector("#form-status").dataset.kind=""');
+      }
     }
     assert.deepEqual(exceptions,[]);
     ws.close();

@@ -8,7 +8,7 @@ Railway CLI ile oturum açtıktan sonra proje kökünde `railway up` çalıştı
 
 Mesajları görmek için Railway servisinde `DB_PATH=/data/tableflow.sqlite` ile `node site/db.cjs contacts` komutunu çalıştırın. Railway SSH erişimi yapılandırılmışsa bunu `railway ssh node site/db.cjs contacts` ile yapabilirsiniz. Bu komut ziyaretçi bilgilerini içerir, çıktısını herkese açık bir yere koymayın.
 
-Menüyü değiştirmek için sunucuda `node site/db.cjs menu` ile JSON dışa aktarın ve düzenlenen dosyayı `node site/db.cjs import-menu menu.json` ile içe aktarın. İletişim kayıtları korunur. Veritabanını düzenli olarak yedekleyin.
+Menüyü değiştirmek için sunucuda `node site/db.cjs menu menu.json` ile JSON dışa aktarın ve düzenlenen dosyayı `node site/db.cjs import-menu menu.json` ile içe aktarın. İletişim kayıtları korunur. Veritabanını düzenli olarak yedekleyin.
 
 Google Search Console'da canlı adresin sahipliği doğrulandı ve `https://tableflow-production-0c5999d1.up.railway.app/sitemap.xml` başarıyla gönderildi. Ana sayfa için dizine ekleme isteği günlük kota nedeniyle işlenemedi. Ertesi gün URL Denetimi üzerinden tekrar istenebilir. İndekslenme süresi ve sonuçları Google'a bağlıdır.
 
@@ -20,7 +20,7 @@ Bu yapılandırma Node.js 24 ve SQLite kullanan tek örnekli bir web servisi iç
 
 1. Railway'de yeni proje oluşturup `tableflow-public` deposunu bağlayın veya proje kökünden `railway up --new` çalıştırın.
 2. Servise bir Volume ekleyip mount path değerini `/data` yapın. Veritabanı dosyasının kalıcı olması için bu adım gereklidir.
-3. Servis değişkenlerinde `DB_PATH=/data/tableflow.sqlite` ve `HOST=0.0.0.0` değerlerini kullanın. `PORT` Railway tarafından sağlanır.
+3. Servis değişkenlerinde `DB_PATH=/data/tableflow.sqlite` ve `HOST=0.0.0.0` değerlerini kullanın. `PORT` Railway tarafından sağlanır. İletişim formu ziyaretçi başına 10 dakikada 5 mesajla sınırlıdır. Railway dışında bir ters vekil sunucu kullanıyorsanız ve `X-Real-IP` başlığını o ayarlıyorsa `TRUST_PROXY=1` ekleyin.
 4. Servisin Dockerfile kullandığını kontrol edin. Komut `node site/server.cjs` şeklindedir.
 5. **Settings → Networking → Generate Domain** ile bir adres oluşturun. Açılan sitede menüyü ve iletişim formunu deneyin.
 6. Servisi yeniden başlattıktan sonra örnek bir iletişim kaydının ve menünün korunduğunu doğrulayın.

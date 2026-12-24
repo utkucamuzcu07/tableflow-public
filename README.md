@@ -20,11 +20,11 @@ Site http://127.0.0.1:3000 adresinde açılır. Menü ve iletişim kayıtları v
 
 ## Menü ve iletişim kayıtları
 
-    node site/db.cjs menu
+    node site/db.cjs menu menu-yedegi.json
     node site/db.cjs import-menu menu-yedegi.json
     node site/db.cjs contacts
 
-İlk komut menüyü JSON olarak dışa aktarır. İkinci komut menüyü günceller ve iletişim kayıtlarını korur. Üçüncü komut gelen mesajları listeler. Komutları sunucuyla aynı `DB_PATH` değeriyle çalıştırın.
+İlk komut menüyü yeni bir JSON dosyasına kaydeder, dosya adı verilmezse ekrana yazar. İkinci komut menüyü günceller ve iletişim kayıtlarını korur. Üçüncü komut gelen mesajları listeler. Komutları sunucuyla aynı `DB_PATH` değeriyle çalıştırın.
 
 Örnek menü fiyatları gösterim amaçlıdır. Gerçek fiyatlar içe aktarıldığında `site/public/index.html` içindeki `menu-notice` notunu güncelleyin. İletişim adresi `site/public/site-config.json` dosyasından düzenlenir.
 

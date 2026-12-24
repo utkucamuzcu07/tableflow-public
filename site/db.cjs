@@ -72,6 +72,7 @@ function openDatabase(dbPath = process.env.DB_PATH || path.join(__dirname, 'data
   }
   const db = new DatabaseSync(dbPath);
   db.exec(`
+    PRAGMA busy_timeout = 5000;
     PRAGMA foreign_keys = ON;
     CREATE TABLE IF NOT EXISTS categories (
       id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, sort_order INTEGER NOT NULL
@@ -183,16 +184,22 @@ module.exports = { openDatabase };
 if (require.main === module) {
   const command = process.argv[2];
   if (!['contacts', 'menu', 'seed-menu', 'import-menu'].includes(command) || (command === 'import-menu' && !process.argv[3])) {
-    console.error('Kullanım: node site/db.cjs contacts|menu|seed-menu|import-menu [menu.json]');
+    console.error('Kullanım: node site/db.cjs contacts|menu [yedek.json]|seed-menu|import-menu menu.json');
     process.exitCode = 1;
   } else {
     const database = command === 'seed-menu' ? openDatabase(':memory:') : openDatabase();
     try {
       if (command === 'import-menu') {
-        database.replaceMenu(JSON.parse(fs.readFileSync(process.argv[3], 'utf8')));
+        database.replaceMenu(JSON.parse(fs.readFileSync(process.argv[3], 'utf8').replace(/^\uFEFF/, '')));
         console.log('Menü güncellendi.');
+      } else if (command === 'menu' && process.argv[3]) {
+        // Written here because redirecting with > in PowerShell breaks Turkish characters.
+        fs.writeFileSync(process.argv[3], JSON.stringify(database.menu(), null, 2) + '\n', { flag: 'wx' });
+        console.log('Menü kaydedildi: ' + process.argv[3]);
       } else console.log(JSON.stringify(command === 'contacts' ? database.contacts() : database.menu(), null, 2));
-    }
-    finally { database.close(); }
+    } catch (error) {
+      console.error('İşlem yapılamadı: ' + (error.code === 'EEXIST' ? 'Dosya zaten var, başka bir ad seçin.' : error.message));
+      process.exitCode = 1;
+    } finally { database.close(); }
   }
 }

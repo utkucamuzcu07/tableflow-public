@@ -120,7 +120,8 @@ http.createServer(async(req,res)=>{
   if(req.method!=='POST'||!['/api','/login','/logout','/menu','/menu-create','/publish','/day-close'].includes(route))return send(404,{error:'Bulunamadı'});
   if(req.headers.origin&&!['http://'+req.headers.host,'https://'+req.headers.host].includes(req.headers.origin))return send(403,{error:'İzin yok'});
   if(!req.headers['content-type']?.startsWith('application/json'))return send(415,{error:'JSON gerekli'});
-  let body='';for await(const chunk of req){body+=chunk;if(body.length>(route==='/menu'?3000000:4096))return send(413,{error:'Dosya çok büyük'});}
+  const chunks=[];let size=0;for await(const chunk of req){chunks.push(chunk);size+=chunk.length;if(size>(route==='/menu'?3000000:4096))return send(413,{error:'Dosya çok büyük'});}
+  const body=Buffer.concat(chunks).toString('utf8');
   let d;try{d=JSON.parse(body||'{}');}catch{return send(400,{error:'Geçersiz JSON'});}
   if(!d||typeof d!=='object')return send(400,{error:'Geçersiz istek'});
   if(route==='/login'){

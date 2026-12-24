@@ -12,6 +12,7 @@
   <meta property="og:url" content="https://tableflow-production-0c5999d1.up.railway.app/">
   <meta property="og:type" content="website">
   <title>TableFlow · Dijital Menü</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
 </head>
@@ -61,9 +62,9 @@
           <input id="search" type="search" placeholder="Ürün ara…" autocomplete="off">
         </label>
       </div>
-      <div class="category-bar" id="categories" aria-label="Ürün kategorileri"></div>
+      <div class="category-bar" id="categories" role="group" aria-label="Ürün kategorileri"></div>
       <p class="result-count" id="result-count" aria-live="polite"></p>
-      <div class="product-grid" id="products" aria-live="polite"></div>
+      <div class="product-grid" id="products"></div>
       <div class="load-state" id="menu-state" role="status">Menü yükleniyor…</div>
     </section>
     <section class="contact-section" id="contact" aria-labelledby="contact-title">

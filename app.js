@@ -48,7 +48,7 @@ async function refresh(force=false){
   if(staff){logged=(await request('/session')).staff;if(!logged){state=null;if(force||!document.getElementById('loginForm'))render();return;}}
   const data=await request('/api?'+(staff?'staff=1':'table='+table));
   const sig=JSON.stringify(data);state=data;
-  if(force||sig!==last){last=sig;if(staff&&view==='edit'&&!force&&document.getElementById('editForm'))return;render();}
+  if(force||sig!==last){last=sig;if(staff&&view==='edit'&&!force&&document.getElementById('editForm'))return;if(force)render();else renderKeepingInput();}
  }catch(e){if(force||!state){root.innerHTML='<main class="shell"><div class="panel"><h2>Bağlantı kurulamadı</h2><p>'+esc(e.message)+'</p><button class="btn" data-action="retry">Tekrar dene</button></div></main>';}}
 }
 function header(){
@@ -278,6 +278,23 @@ function staffPage(){
  if(view==='history')content='<section class="panel"><h2>Kapanan hesaplar</h2>'+(history.length?history.map(h=>'<div class="history-entry"><div class="line"><span>Masa '+h.table+' · '+esc(new Date(h.closedAt).toLocaleString('tr-TR'))+'</span><b>'+money(h.total)+'</b></div><p class="subtle">'+esc((h.payments||[]).map(p=>p.method+' '+money(p.amount)).join(' · '))+'</p></div>').join(''):'<p class="subtle">Henüz kapanan hesap yok.</p>')+'</section>'+
  '<section class="panel"><h2>Masa işlem geçmişi</h2>'+(events.length?events.map(v=>'<div class="line"><span>Masa '+v.table+' · '+esc({move:'Taşındı',merge:'Birleştirildi',remove:'Ürün çıkarıldı'}[v.action]||v.action)+' '+esc(v.target?'→ '+v.target:v.item||'')+'</span><span class="subtle">'+esc(v.reason||'')+'</span></div>').join(''):'<p class="subtle">Henüz masa işlemi yok.</p>')+'</section>';
  return '<main class="shell"><div class="page-head"><h1>Personel paneli</h1></div>'+staffNav()+content+'</main>';
+}
+// Automatic refreshes must not discard what someone is typing, choosing or has opened.
+const fieldKey=el=>el.id||(el.form?.id&&el.name?el.form.id+':'+el.name:'');
+const isDirty=el=>el.tagName==='SELECT'?[...el.options].some((o,i)=>o.selected!==(el.querySelector('option[selected]')?o.defaultSelected:i===0)):el.value!==el.defaultValue;
+function renderKeepingInput(){
+ const fields=[...root.querySelectorAll('input:not([type=file]):not([type=checkbox]),select')].filter(fieldKey);
+ const dirty=new Map(fields.filter(el=>el.form&&isDirty(el)).map(el=>[fieldKey(el),el.value]));
+ const active=root.contains(document.activeElement)?document.activeElement:null,activeKey=active?fieldKey(active):'';
+ let range=null;try{if(active?.selectionStart!=null)range=[active.selectionStart,active.selectionEnd];}catch{}
+ const open=[...root.querySelectorAll('details')].map(el=>el.open);
+ render();
+ root.querySelectorAll('details').forEach((el,i)=>{el.open=!!open[i];});
+ for(const el of root.querySelectorAll('input:not([type=file]):not([type=checkbox]),select')){
+  const key=fieldKey(el);if(!key)continue;
+  if(dirty.has(key))el.value=dirty.get(key);
+  if(key===activeKey){el.focus({preventScroll:true});if(range)try{el.setSelectionRange(...range);}catch{}}
+ }
 }
 function render(){
  const scroll=document.getElementById('pickerCards')?.scrollTop||0;
