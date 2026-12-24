@@ -9,7 +9,7 @@ const normalized = value => String(value ?? '').toLocaleLowerCase('tr-TR')
 const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', maximumFractionDigits: 2 });
 const money = value => currency.format(Number(value));
 
-let categories = [], activeCategory = 'all', searchText = '', staticMode = false;
+let categories = [], activeCategory = 'all', searchText = '', staticMode = false, modeReady = false;
 let publicEmail = '', currentGroups = [];
 
 const icons = {
@@ -129,7 +129,7 @@ function groupedProducts() {
 function renderProducts() {
   const term = normalized(searchText.trim());
   currentGroups = groupedProducts().filter(g => (activeCategory === 'all' || String(g.categoryId) === String(activeCategory)) &&
-    (!term || normalized(g.name + ' ' + g.category + ' ' + g.variants[0].description).includes(term)));
+    (!term || normalized(g.name + ' ' + g.category + ' ' + g.variants.map(v => v.size + ' ' + v.description).join(' ')).includes(term)));
   $('#result-count').textContent = currentGroups.length + ' ürün';
   $('#products').innerHTML = currentGroups.map((g,i) => {
     const p = g.variants[0], kind = categoryKind(g.category);
@@ -144,10 +144,13 @@ function renderProducts() {
       '</div></div></div></article>';
   }).join('');
   $('#menu-state').hidden = currentGroups.length > 0;
-  $('#menu-state').textContent = 'Aramanıza uygun ürün bulunamadı. Farklı bir arama veya kategori deneyin.';
+  $('#menu-state').innerHTML = 'Aramanıza uygun ürün bulunamadı. <button type="button" class="button submit" id="clear-filters">Filtreleri temizle</button>';
 }
 
 async function loadMenu() {
+  staticMode = false;
+  modeReady = false;
+  updateContactMode();
   $('#menu-state').hidden = false;
   $('#menu-state').textContent = 'Menü yükleniyor…';
   try {
@@ -160,10 +163,14 @@ async function loadMenu() {
     const data = await response.json();
     if (!Array.isArray(data.categories)) throw Error('Menü biçimi okunamadı.');
     categories = data.categories;
+    modeReady = true;
     renderCategories();
     renderProducts();
     updateContactMode();
   } catch (error) {
+    staticMode = true;
+    modeReady = true;
+    updateContactMode();
     $('#menu-state').hidden = false;
     $('#menu-state').innerHTML = 'Menü yüklenemedi. <button type="button" class="button submit" id="retry-menu">Tekrar dene</button>';
   }
@@ -171,6 +178,11 @@ async function loadMenu() {
 
 function updateContactMode() {
   const mode = $('#contact-mode'), button = $('#contact-form button[type="submit"]');
+  if (!modeReady) {
+    mode.textContent = 'İletişim bağlantısı hazırlanıyor…';
+    button.disabled = true;
+    return;
+  }
   if (staticMode) {
     mode.textContent = publicEmail ? 'Gönderim için e-posta uygulamanız açılır.' : 'İletişim adresi henüz tanımlanmadı.';
     button.textContent = 'E-posta uygulamasını aç ↗';
@@ -210,10 +222,21 @@ $('#products').addEventListener('click', event => {
   if (!variant) return;
   const card = button.closest('.product');
   card.querySelector('.product-price').textContent = money(variant.price);
+  card.querySelector('.product-description').textContent = variant.description || '';
   for (const el of card.querySelectorAll('.size')) el.setAttribute('aria-pressed', String(el === button));
 });
 $('#search').addEventListener('input', event => { searchText = event.target.value; renderProducts(); });
-$('#menu-state').addEventListener('click', event => { if (event.target.id === 'retry-menu') loadMenu(); });
+$('#menu-state').addEventListener('click', event => {
+  if (event.target.id === 'retry-menu') loadMenu();
+  if (event.target.id === 'clear-filters') {
+    activeCategory = 'all';
+    searchText = '';
+    $('#search').value = '';
+    renderCategories();
+    renderProducts();
+    $('#search').focus();
+  }
+});
 $('#contact-form').addEventListener('submit', async event => {
   event.preventDefault();
   const form = event.currentTarget, fields = Object.fromEntries(new FormData(form));

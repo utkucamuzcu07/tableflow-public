@@ -90,7 +90,8 @@
             <label>E-posta <input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="ornek@posta.com"></label>
           </div>
           <label>Mesajınız <textarea name="message" required minlength="10" maxlength="4000" rows="5" placeholder="Mesajınızı buraya yazın…"></textarea></label>
-          <button class="button submit" type="submit">Mesajı gönder <span aria-hidden="true">↗</span></button>
+          <button class="button submit" type="submit" disabled>Mesajı gönder <span aria-hidden="true">↗</span></button>
+          <noscript>İletişim formu için JavaScript gerekir. <a href="mailto:utkucamuzcu@gmail.com">E-posta gönderin</a>.</noscript>
           <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>

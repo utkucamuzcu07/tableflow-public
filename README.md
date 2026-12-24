@@ -37,7 +37,10 @@ Site http://127.0.0.1:3000 adresinde açılır. Menü ve iletişim kayıtları v
 ## Test ve yayın
 
     npm run test:site
+    npm run test:browser
     npm run build:site
+
+Tarayıcı testi yerel Chrome ve geçici bir SQLite veritabanı kullanır. Chrome farklı konumdaysa `CHROME_PATH` değişkenini ayarlayın. `TABLEFLOW_URL` verilirse belirtilen sitede yalnızca okuma amaçlı tarayıcı akışları çalışır.
 
 Statik site `docs/` klasörüne üretilir. SQLite kullanan sunucu için [yayın rehberi](site/DEPLOY.md) ve Dockerfile bulunur.
 
