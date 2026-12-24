@@ -10,7 +10,7 @@ Mesajları görmek için Railway servisinde `DB_PATH=/data/tableflow.sqlite` ile
 
 Menüyü değiştirmek için sunucuda `node site/db.cjs menu` ile JSON dışa aktarın ve düzenlenen dosyayı `node site/db.cjs import-menu menu.json` ile içe aktarın. İletişim kayıtları korunur. Veritabanını düzenli olarak yedekleyin.
 
-Google Arama'da görünürlük için siteyi Google Search Console'a ekleyip `https://tableflow-production-0c5999d1.up.railway.app/sitemap.xml` adresini gönderin. İndekslenme süresi ve sonuçları Google'a bağlıdır.
+Google Search Console'da canlı adresin sahipliği doğrulandı ve `https://tableflow-production-0c5999d1.up.railway.app/sitemap.xml` başarıyla gönderildi. Ana sayfa için dizine ekleme isteği günlük kota nedeniyle işlenemedi. Ertesi gün URL Denetimi üzerinden tekrar istenebilir. İndekslenme süresi ve sonuçları Google'a bağlıdır.
 
 ## Yeni kurulum
 
