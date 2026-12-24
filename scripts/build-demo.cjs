@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path');
-const root=path.resolve(__dirname,'..'),out=path.join(root,'docs');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'docs','demo');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const write=(f,s)=>fs.writeFileSync(path.join(out,f),s);
 fs.mkdirSync(out,{recursive:true});
@@ -18,5 +18,4 @@ for(const f of ['demo-api.js','qr-view.js','qr.html'])fs.copyFileSync(path.join(
 write('reports.js','(()=>{const module={exports:{}};\n'+read('reports.cjs')+'\nwindow.DemoReports=module.exports;})();\n');
 const qr=read('qr.cjs').replace("Buffer.from(value, 'utf8')",'new TextEncoder().encode(value)');
 write('qr-browser.js','(()=>{const module={exports:{}};\n'+qr+'\nwindow.makeQr=module.exports.makeQr;})();\n');
-write('.nojekyll','');
 console.log('GitHub Pages demo hazır.');

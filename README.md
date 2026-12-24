@@ -1,55 +1,55 @@
 # TableFlow
 
-**QR menü ve masa adisyonlarını tek bir akışta buluşturan restoran yönetimi projesi.**
+**Dijital menüyü keşfetmeyi ve işletmeyle iletişim kurmayı tek sayfada buluşturan web sitesi.**
 
-Restoranlarda menüye erişim, garson çağrısı ve hesap bölüşümü farklı adımlara dağılabilir. TableFlow, müşterinin masa hesabını görmesini ve personelin ürün, çağrı ve tahsilat kayıtlarını aynı panelden yönetmesini sağlar.
+Ziyaretçiler ürünleri kategorilere göre inceleyebilir, fiyat ve boyları görebilir, arama yapabilir ve iletişim formunu kullanabilir. Node.js sürümü menüyü ve gelen mesajları SQLite veritabanında tutar.
 
-## Canlı demo
+## Site
 
-[TableFlow demosunu aç](https://utkucamuzcu07.github.io/tableflow-public/) · [Personel paneli](https://utkucamuzcu07.github.io/tableflow-public/?staff=1)
+[TableFlow web sitesi](https://utkucamuzcu07.github.io/tableflow-public/) · [Masa ve kasa demosu](https://utkucamuzcu07.github.io/tableflow-public/demo/)
 
-Personel demo şifresi `tableflow-demo`. Çevrimiçi sürüm tarayıcıya özel bir simülasyondur. Veriler cihazlar arasında paylaşılmaz. Gerçek ödeme alınmaz. Başlangıç verilerini geri getirmek için üstteki **Demoyu sıfırla** düğmesini kullanın.
-
-## Ekranlar
-
-| Müşteri menüsü | Kasa paneli |
-| --- | --- |
-| ![Müşteri menüsü](docs/screenshots/customer.png) | ![Kasa paneli](docs/screenshots/cashier.png) |
-
-### Masa QR
-
-![Masa QR ekranı](docs/screenshots/table-qr.png)
-
-## Özellikler
-
-- Kategorili QR menü ve boy fiyatları
-- Garson çağrısı, hesap görüntüleme ve bölüşüm
-- Görselli kasa ürün seçimi, masa taşıma ve birleştirme
-- Kısmi ödeme kaydı, hesap geçmişi ve gün sonu CSV raporu
-- Menü düzenleme, yedekleme ve geri yükleme
+GitHub Pages sürümünde menü statik olarak yayımlanır ve iletişim formu ziyaretçinin e-posta uygulamasını açar. SQLite kayıtları, Node.js sunucusu çalıştırıldığında kullanılır. Kalıcı sunucu yayını için [Railway rehberine](site/DEPLOY.md) bakın.
 
 ## Yerelde çalıştırma
 
-Node.js 22 veya üstü gerekir. Ek paket kurulumu gerekmez.
+Node.js 24 veya üstü gerekir. Ek paket kurulumu gerekmez.
 
-    npm start
+    npm run site
 
-Müşteri ekranı http://127.0.0.1:3000/?table=1 adresindedir. Personel ekranı http://127.0.0.1:3000/?staff=1 adresindedir. Yerel demo şifresi `tableflow-demo`.
+Site http://127.0.0.1:3000 adresinde açılır. Menü ve iletişim kayıtları varsayılan olarak `site/data/tableflow.sqlite` dosyasında tutulur. `DB_PATH` ve `PORT` ile konum ve port değiştirilebilir.
 
-Windows'ta `Baslat.cmd` kullanılabilir. Telefonlu deneme için `npm run lan` veya `Baslat-LAN.cmd` çalıştırın. Sunum için `npm run demo` veya `Sunum.cmd` ayrı kayıtlarla 3100 portunu kullanır.
+## Menü ve iletişim kayıtları
 
-## Test ve demo geliştirme
+    node site/db.cjs menu
+    node site/db.cjs import-menu menu-yedegi.json
+    node site/db.cjs contacts
 
-    npm test
-    npm run build:demo
+İlk komut menüyü JSON olarak dışa aktarır. İkinci komut menüyü günceller ve iletişim kayıtlarını korur. Üçüncü komut gelen mesajları listeler. Komutları sunucuyla aynı `DB_PATH` değeriyle çalıştırın.
 
-Testler API, rapor, geri yükleme, eşzamanlı masa ve yeniden başlatma akışlarını denetler. `build:demo` komutu GitHub Pages için `docs/` dosyalarını yeniden üretir.
+Örnek menü fiyatları gösterim amaçlıdır. İletişim adresi `site/public/site-config.json` dosyasından düzenlenir.
 
-## Mimari ve kapsam
+### Web sitesi görünümü
 
-Yerel uygulama Node.js, HTML, CSS ve JavaScript kullanır. JSON kayıtlarıyla çalışır. GitHub Pages sürümü aynı arayüzü tarayıcı içi veri modeliyle sunar. Yerel sunucu sürümünde ödeme kayıtları elle girilir. POS veya banka terminali bağlantısı yoktur.
+![Masaüstü web sitesi](docs/screenshots/web-desktop.png)
 
-Örnek menü ve fiyatlar gösterim amaçlıdır. İşletme kullanımına geçiş adımları [İşletme planı](ISLETME-PLANI.md) dosyasındadır.
+![Mobil web sitesi](docs/screenshots/web-mobile.png)
+
+## Test ve yayın
+
+    npm run test:site
+    npm run build:site
+
+Statik site `docs/` klasörüne üretilir. SQLite kullanan sunucu için [yayın rehberi](site/DEPLOY.md) ve Dockerfile bulunur.
+
+## Önceki uygulama
+
+Masa, garson ve kasa akışlarını içeren yerel uygulamayı `npm start` ile çalıştırabilirsiniz. Testleri `npm test`, portföy demosu üretimini `npm run build:demo` ile çalıştırın.
+
+![Müşteri menüsü](docs/screenshots/customer.png)
+
+![Kasa paneli](docs/screenshots/cashier.png)
+
+![Masa QR](docs/screenshots/table-qr.png)
 
 ## Lisans
 

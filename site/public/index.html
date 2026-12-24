@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta name="description" content="TableFlow dijital menüsünde ürünleri, boyları ve fiyatları keşfedin. Sorularınız için bize ulaşın.">
+  <title>TableFlow · Dijital Menü</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#menu">Menüye geç</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="TableFlow ana sayfa">
+        <svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true">
+          <rect width="42" height="42" rx="13" fill="currentColor"/>
+          <path d="M10 13h22M21 13v18M14 20h14" fill="none" stroke="#e7edbc" stroke-width="3.4" stroke-linecap="round"/>
+        </svg>
+        <span>TableFlow</span>
+      </a>
+      <nav aria-label="Ana menü">
+        <a href="#menu">Menü</a>
+        <a class="nav-contact" href="#contact">Bize ulaşın <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-card">
+        <div class="hero-art" aria-hidden="true"><img src="./hero.svg" alt=""></div>
+        <div class="hero-copy">
+          <p class="eyebrow light"><span class="eyebrow-line"></span> DİJİTAL MENÜ</p>
+          <h1 id="hero-title">Menümüzü<br>keşfedin.</h1>
+          <p class="hero-description">Kahvelerden soğuk içeceklere, tatlılardan yiyeceklere tüm seçenekleri bir arada inceleyin.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#menu">Menüye göz at <span aria-hidden="true">↓</span></a>
+            <a class="button ghost" href="#contact">Bize ulaşın</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="menu-section shell" id="menu" aria-labelledby="menu-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> ÜRÜNLER</p>
+          <h2 id="menu-title">Menü</h2>
+          <p class="section-copy">Bir kategori seçin veya aradığınız ürünü bulun.</p>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg>
+          <span class="sr-only">Ürün ara</span>
+          <input id="search" type="search" placeholder="Ürün ara…" autocomplete="off">
+        </label>
+      </div>
+      <div class="category-bar" id="categories" aria-label="Ürün kategorileri"></div>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <div class="product-grid" id="products" aria-live="polite"></div>
+      <div class="load-state" id="menu-state" role="status">Menü yükleniyor…</div>
+    </section>
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-layout">
+        <div class="contact-copy">
+          <p class="eyebrow light"><span class="eyebrow-line"></span> İLETİŞİM</p>
+          <h2 id="contact-title">Bize yazın.</h2>
+          <p>Menü hakkında bir sorunuz veya iş birliği fikriniz mi var? Mesajınızı gönderin, sizinle iletişime geçelim.</p>
+          <a id="email-link" class="email-link" hidden></a>
+          <svg class="contact-art" viewBox="0 0 200 124" aria-hidden="true">
+            <circle cx="93" cy="60" r="53" fill="none" stroke="currentColor" stroke-width="1" opacity=".3"/>
+            <circle cx="93" cy="60" r="43" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <rect x="49" y="34" width="90" height="60" rx="9"/>
+              <path d="m52 40 42 31 42-31M52 88l29-24m55 24-29-24"/>
+            </g>
+            <path d="m154 22 3-8 3 8 8 3-8 3-3 8-3-8-8-3z" fill="currentColor"/>
+          </svg>
+        </div>
+        <form id="contact-form" class="contact-form">
+          <h3>İletişim formu</h3>
+          <p id="contact-mode" class="form-intro">Bilgilerinizi ve mesajınızı yazın.</p>
+          <div class="field-row">
+            <label>Adınız <input name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Ad Soyad"></label>
+            <label>E-posta <input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="ornek@posta.com"></label>
+          </div>
+          <label>Mesajınız <textarea name="message" required minlength="10" maxlength="4000" rows="5" placeholder="Mesajınızı buraya yazın…"></textarea></label>
+          <button class="button submit" type="submit">Mesajı gönder <span aria-hidden="true">↗</span></button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner"><span class="footer-brand">TableFlow</span><span>Dijital menü &amp; iletişim</span><a href="#top">Yukarı dön ↑</a></div>
+  </footer>
+</body>
+</html>

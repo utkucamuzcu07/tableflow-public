@@ -10,3 +10,8 @@ assets/custom-*
 *.log
 .env
 tableflow-yedek-*.json
+site/data/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*

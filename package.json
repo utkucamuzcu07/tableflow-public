@@ -11,6 +11,9 @@
     "lan": "node lan.cjs",
     "demo": "node sunum.cjs",
     "test": "node test-server.cjs && node test-recovery.cjs",
-    "build:demo": "node scripts/build-demo.cjs"
+    "build:demo": "node scripts/build-demo.cjs",
+    "site": "node site/server.cjs",
+    "build:site": "node scripts/build-site.cjs",
+    "test:site": "node site/test.cjs"
   }
 }

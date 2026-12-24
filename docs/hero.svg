@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 470" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="54%" cy="49%" r="56%">
+      <stop stop-color="#547B60"/><stop offset=".72" stop-color="#28513F"/><stop offset="1" stop-color="#1D4235" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FFF1CD"/><stop offset=".5" stop-color="#D5B88D"/><stop offset="1" stop-color="#AC8C65"/>
+    </linearGradient>
+    <radialGradient id="coffee" cx="42%" cy="38%" r="66%">
+      <stop stop-color="#D7914D"/><stop offset=".7" stop-color="#A3582C"/><stop offset="1" stop-color="#6A321C"/>
+    </radialGradient>
+    <linearGradient id="foam" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FFF3CC"/><stop offset="1" stop-color="#EBC38A"/>
+    </linearGradient>
+    <radialGradient id="bean" cx="36%" cy="30%" r="72%">
+      <stop stop-color="#B46B3F"/><stop offset=".6" stop-color="#704024"/><stop offset="1" stop-color="#402B1F"/>
+    </radialGradient>
+    <pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="2" r=".65" fill="#E6E5AE" opacity=".18"/>
+      <circle cx="6" cy="6" r=".55" fill="#101F18" opacity=".3"/>
+    </pattern>
+    <g id="coffeeBean">
+      <ellipse rx="15" ry="9" fill="url(#bean)" stroke="#38291F" stroke-width="1.5"/>
+      <path d="M-11 3C-5-5 2 5 11-3" stroke="#39261D" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M-10 1C-4-5 2 3 9-4" stroke="#D1915A" stroke-opacity=".7" stroke-width=".9"/>
+    </g>
+  </defs>
+  <ellipse cx="368" cy="239" rx="289" ry="225" fill="url(#glow)"/>
+  <g stroke="#A2B487" stroke-width="1" opacity=".23">
+    <ellipse cx="371" cy="236" rx="249" ry="218" transform="rotate(-13 371 236)"/>
+    <ellipse cx="371" cy="236" rx="266" ry="230" transform="rotate(-13 371 236)"/>
+    <ellipse cx="371" cy="236" rx="284" ry="245" transform="rotate(-13 371 236)"/>
+    <ellipse cx="371" cy="236" rx="304" ry="260" transform="rotate(-13 371 236)"/>
+  </g>
+  <ellipse cx="378" cy="244" rx="202" ry="190" fill="#101F18" opacity=".36" transform="rotate(-13 378 244)"/>
+  <ellipse cx="370" cy="230" rx="198" ry="185" fill="url(#ceramic)" stroke="#E8D1A5" stroke-width="3" transform="rotate(-13 370 230)"/>
+  <ellipse cx="370" cy="230" rx="183" ry="170" stroke="#A68964" stroke-width="2" opacity=".7" transform="rotate(-13 370 230)"/>
+  <ellipse cx="370" cy="230" rx="173" ry="159" stroke="#F7E5C0" stroke-width="1.5" opacity=".75" transform="rotate(-13 370 230)"/>
+  <path d="M474 181c34-12 58 1 62 23 5 25-12 42-47 46l-8-20c23-3 33-12 31-25-2-12-14-15-32-9z" fill="url(#ceramic)" stroke="#A98A61" stroke-width="2"/>
+  <circle cx="368" cy="219" r="128" fill="#765A3A" opacity=".38"/>
+  <circle cx="364" cy="211" r="126" fill="url(#ceramic)" stroke="#F3DCAD" stroke-width="3"/>
+  <circle cx="364" cy="211" r="114" fill="#835431" stroke="#F7E4B9" stroke-width="3"/>
+  <circle cx="364" cy="211" r="108" fill="url(#coffee)"/>
+  <g transform="translate(364 208) rotate(-19)">
+    <path d="M0 85c-2-37-10-57-22-77-13-22-29-39-45-49 26 6 48 21 67 44 19-23 41-38 67-44C51-31 35-14 22 8 10 28 2 48 0 85z" fill="url(#foam)"/>
+    <g fill="url(#foam)" stroke="#B76B35" stroke-width="1.4">
+      <path d="M-3 52C-25 37-50 31-64 12-76-4-74-17-68-25-51-12-31-4-18 11-8 22-5 35-3 52z"/>
+      <path d="M3 52C25 37 50 31 64 12 76-4 74-17 68-25 51-12 31-4 18 11 8 22 5 35 3 52z"/>
+      <path d="M-7 27C-25 16-46 10-55-6-62-18-61-31-56-39-43-27-26-21-16-7-9 3-7 15-7 27z"/>
+      <path d="M7 27C25 16 46 10 55-6 62-18 61-31 56-39 43-27 26-21 16-7 9 3 7 15 7 27z"/>
+      <path d="M-10 3C-23-6-38-12-43-25-49-38-45-47-40-54-30-44-19-37-13-26-8-15-8-7-10 3z"/>
+      <path d="M10 3C23-6 38-12 43-25 49-38 45-47 40-54 30-44 19-37 13-26 8-15 8-7 10 3z"/>
+      <path d="M0-12c-14-17-25-27-23-41 2-13 13-20 23-10 10-10 21-3 23 10C25-39 14-29 0-12z"/>
+    </g>
+    <path d="M0 77C0 44-3 17 0-8" stroke="#F7DBA4" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g opacity=".9">
+    <use href="#coffeeBean" transform="translate(586 120) rotate(34) scale(.9)"/>
+    <use href="#coffeeBean" transform="translate(611 143) rotate(-38) scale(.72)"/>
+    <use href="#coffeeBean" transform="translate(548 351) rotate(63)"/>
+    <use href="#coffeeBean" transform="translate(576 339) rotate(-21) scale(.8)"/>
+    <use href="#coffeeBean" transform="translate(540 379) rotate(-11) scale(.72)"/>
+    <use href="#coffeeBean" transform="translate(139 293) rotate(-32) scale(.85)"/>
+    <use href="#coffeeBean" transform="translate(119 316) rotate(29) scale(.65)"/>
+  </g>
+  <path d="M511 68c18-20 34-27 54-30-2 20-15 37-39 43-7 2-15 1-21-1" fill="#79936B" stroke="#A7B484" stroke-width="1.4"/>
+  <path d="M511 78c14-15 29-25 47-34" stroke="#C4CB96" stroke-width="1.4"/>
+  <path d="M529 78c22-9 42-6 59 4-17 11-36 14-56 4" fill="#5C7D58" stroke="#91A679" stroke-width="1.4"/>
+  <path d="M533 82c18-1 33-1 46 2" stroke="#AABB8A" stroke-width="1.4"/>
+  <ellipse cx="370" cy="230" rx="197" ry="185" fill="url(#grain)" opacity=".45" transform="rotate(-13 370 230)"/>
+</svg>

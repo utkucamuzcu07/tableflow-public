@@ -1,0 +1,23 @@
+# Railway üzerinde yayın
+
+Bu yapılandırma Node.js 24 ve SQLite kullanan tek örnekli bir web servisi içindir. Railway hesabı ve GitHub depo erişimi gerekir. Free planın aylık kullanım kredisi sınırlıdır, boşta çalışan servisler uyuyabilir ve kredi bittiğinde hizmet durur.
+
+## Adımlar
+
+1. Railway'de **New Project → Deploy from GitHub Repo** ile `tableflow-public` deposunu seçin.
+2. Servise bir Volume ekleyip mount path değerini `/data` yapın. Veritabanı dosyasının kalıcı olması için bu adım gereklidir.
+3. Servis değişkenlerinde `DB_PATH=/data/tableflow.sqlite` ve `HOST=0.0.0.0` değerlerini kullanın. `PORT` Railway tarafından sağlanır.
+4. Servisin Dockerfile kullandığını kontrol edin. Komut `node site/server.cjs` şeklindedir.
+5. **Settings → Networking → Generate Domain** ile bir adres oluşturun. Açılan sitede menüyü ve iletişim formunu deneyin.
+6. Servisi yeniden başlattıktan sonra örnek bir iletişim kaydının ve menünün korunduğunu doğrulayın.
+
+Dockerfile otomatik algılanır. Gerekirse healthcheck yolunu servis ayarlarından `/health` olarak seçin.
+
+SQLite tek servis örneğinde çalıştırılmalıdır. Gerçek iletişim kayıtlarını düzenli yedekleyin. Ödeme ve sipariş entegrasyonu bu sitenin kapsamına dahil değildir.
+
+## Kaynaklar
+
+- [Railway Free](https://docs.railway.com/pricing/free-plan)
+- [Railway Volumes](https://docs.railway.com/volumes)
+- [Dockerfile algılama](https://docs.railway.com/builds/dockerfiles)
+- [Config as Code durum bilgisi](https://docs.railway.com/config-as-code)

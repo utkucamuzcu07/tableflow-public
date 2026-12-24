@@ -1,0 +1,672 @@
+[
+  {
+    "name": "Espresso (Tek)",
+    "baseName": "Espresso",
+    "size": "Tek",
+    "category": "Sıcak Kahveler",
+    "price": 90,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Espresso (Duble)",
+    "baseName": "Espresso",
+    "size": "Duble",
+    "category": "Sıcak Kahveler",
+    "price": 125,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Americano (12 Oz.)",
+    "baseName": "Americano",
+    "size": "12 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 130,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Americano (16 Oz.)",
+    "baseName": "Americano",
+    "size": "16 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 155,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Caffe Latte (12 Oz.)",
+    "baseName": "Caffe Latte",
+    "size": "12 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 155,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Caffe Latte (16 Oz.)",
+    "baseName": "Caffe Latte",
+    "size": "16 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 185,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Cappuccino (12 Oz.)",
+    "baseName": "Cappuccino",
+    "size": "12 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 155,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Cappuccino (16 Oz.)",
+    "baseName": "Cappuccino",
+    "size": "16 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 185,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Flat White (12 Oz.)",
+    "baseName": "Flat White",
+    "size": "12 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 165,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Flat White (16 Oz.)",
+    "baseName": "Flat White",
+    "size": "16 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 195,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Mocha (12 Oz.)",
+    "baseName": "Mocha",
+    "size": "12 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 175,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Mocha (16 Oz.)",
+    "baseName": "Mocha",
+    "size": "16 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 205,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Caramel Latte (12 Oz.)",
+    "baseName": "Caramel Latte",
+    "size": "12 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 175,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Caramel Latte (16 Oz.)",
+    "baseName": "Caramel Latte",
+    "size": "16 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 205,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Vanilla Latte (12 Oz.)",
+    "baseName": "Vanilla Latte",
+    "size": "12 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 175,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Vanilla Latte (16 Oz.)",
+    "baseName": "Vanilla Latte",
+    "size": "16 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 205,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Filtre Kahve (12 Oz.)",
+    "baseName": "Filtre Kahve",
+    "size": "12 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 120,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Filtre Kahve (16 Oz.)",
+    "baseName": "Filtre Kahve",
+    "size": "16 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 145,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Türk Kahvesi",
+    "baseName": "Türk Kahvesi",
+    "size": "",
+    "category": "Sıcak Kahveler",
+    "price": 100,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Beyaz Çikolatalı Mocha (12 Oz.)",
+    "baseName": "Beyaz Çikolatalı Mocha",
+    "size": "12 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 185,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Beyaz Çikolatalı Mocha (16 Oz.)",
+    "baseName": "Beyaz Çikolatalı Mocha",
+    "size": "16 Oz.",
+    "category": "Sıcak Kahveler",
+    "price": 215,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Sıcak Çikolata (12 Oz.)",
+    "baseName": "Sıcak Çikolata",
+    "size": "12 Oz.",
+    "category": "Sıcak İçecekler",
+    "price": 150,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Sıcak Çikolata (16 Oz.)",
+    "baseName": "Sıcak Çikolata",
+    "size": "16 Oz.",
+    "category": "Sıcak İçecekler",
+    "price": 180,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Chai Latte (12 Oz.)",
+    "baseName": "Chai Latte",
+    "size": "12 Oz.",
+    "category": "Sıcak İçecekler",
+    "price": 165,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Chai Latte (16 Oz.)",
+    "baseName": "Chai Latte",
+    "size": "16 Oz.",
+    "category": "Sıcak İçecekler",
+    "price": 195,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Matcha Latte (12 Oz.)",
+    "baseName": "Matcha Latte",
+    "size": "12 Oz.",
+    "category": "Sıcak İçecekler",
+    "price": 180,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Matcha Latte (16 Oz.)",
+    "baseName": "Matcha Latte",
+    "size": "16 Oz.",
+    "category": "Sıcak İçecekler",
+    "price": 210,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Salep (12 Oz.)",
+    "baseName": "Salep",
+    "size": "12 Oz.",
+    "category": "Sıcak İçecekler",
+    "price": 155,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Salep (16 Oz.)",
+    "baseName": "Salep",
+    "size": "16 Oz.",
+    "category": "Sıcak İçecekler",
+    "price": 185,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Siyah Çay",
+    "baseName": "Siyah Çay",
+    "size": "",
+    "category": "Çaylar",
+    "price": 45,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Yeşil Çay",
+    "baseName": "Yeşil Çay",
+    "size": "",
+    "category": "Çaylar",
+    "price": 85,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Ihlamur",
+    "baseName": "Ihlamur",
+    "size": "",
+    "category": "Çaylar",
+    "price": 85,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Nane Limon",
+    "baseName": "Nane Limon",
+    "size": "",
+    "category": "Çaylar",
+    "price": 85,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Iced Americano (16 Oz.)",
+    "baseName": "Iced Americano",
+    "size": "16 Oz.",
+    "category": "Soğuk Kahveler",
+    "price": 145,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Iced Americano (22 Oz.)",
+    "baseName": "Iced Americano",
+    "size": "22 Oz.",
+    "category": "Soğuk Kahveler",
+    "price": 175,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Iced Latte (16 Oz.)",
+    "baseName": "Iced Latte",
+    "size": "16 Oz.",
+    "category": "Soğuk Kahveler",
+    "price": 170,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Iced Latte (22 Oz.)",
+    "baseName": "Iced Latte",
+    "size": "22 Oz.",
+    "category": "Soğuk Kahveler",
+    "price": 200,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Iced Mocha (16 Oz.)",
+    "baseName": "Iced Mocha",
+    "size": "16 Oz.",
+    "category": "Soğuk Kahveler",
+    "price": 190,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Iced Mocha (22 Oz.)",
+    "baseName": "Iced Mocha",
+    "size": "22 Oz.",
+    "category": "Soğuk Kahveler",
+    "price": 220,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Iced Caramel Latte (16 Oz.)",
+    "baseName": "Iced Caramel Latte",
+    "size": "16 Oz.",
+    "category": "Soğuk Kahveler",
+    "price": 190,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Iced Caramel Latte (22 Oz.)",
+    "baseName": "Iced Caramel Latte",
+    "size": "22 Oz.",
+    "category": "Soğuk Kahveler",
+    "price": 220,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Cold Brew (16 Oz.)",
+    "baseName": "Cold Brew",
+    "size": "16 Oz.",
+    "category": "Soğuk Kahveler",
+    "price": 165,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Cold Brew (22 Oz.)",
+    "baseName": "Cold Brew",
+    "size": "22 Oz.",
+    "category": "Soğuk Kahveler",
+    "price": 195,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Buzlu Matcha (16 Oz.)",
+    "baseName": "Buzlu Matcha",
+    "size": "16 Oz.",
+    "category": "Soğuk İçecekler",
+    "price": 190,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Buzlu Matcha (22 Oz.)",
+    "baseName": "Buzlu Matcha",
+    "size": "22 Oz.",
+    "category": "Soğuk İçecekler",
+    "price": 220,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Soğuk Çikolata (16 Oz.)",
+    "baseName": "Soğuk Çikolata",
+    "size": "16 Oz.",
+    "category": "Soğuk İçecekler",
+    "price": 160,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Soğuk Çikolata (22 Oz.)",
+    "baseName": "Soğuk Çikolata",
+    "size": "22 Oz.",
+    "category": "Soğuk İçecekler",
+    "price": 190,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Maden Suyu",
+    "baseName": "Maden Suyu",
+    "size": "",
+    "category": "Soğuk İçecekler",
+    "price": 45,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Klasik Limonata (16 Oz.)",
+    "baseName": "Klasik Limonata",
+    "size": "16 Oz.",
+    "category": "Limonatalar",
+    "price": 125,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Klasik Limonata (22 Oz.)",
+    "baseName": "Klasik Limonata",
+    "size": "22 Oz.",
+    "category": "Limonatalar",
+    "price": 155,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Naneli Limonata (16 Oz.)",
+    "baseName": "Naneli Limonata",
+    "size": "16 Oz.",
+    "category": "Limonatalar",
+    "price": 135,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Naneli Limonata (22 Oz.)",
+    "baseName": "Naneli Limonata",
+    "size": "22 Oz.",
+    "category": "Limonatalar",
+    "price": 165,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Kahveli Frappe (16 Oz.)",
+    "baseName": "Kahveli Frappe",
+    "size": "16 Oz.",
+    "category": "Frappeler",
+    "price": 185,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Kahveli Frappe (22 Oz.)",
+    "baseName": "Kahveli Frappe",
+    "size": "22 Oz.",
+    "category": "Frappeler",
+    "price": 215,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Çikolatalı Frappe (16 Oz.)",
+    "baseName": "Çikolatalı Frappe",
+    "size": "16 Oz.",
+    "category": "Frappeler",
+    "price": 190,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Çikolatalı Frappe (22 Oz.)",
+    "baseName": "Çikolatalı Frappe",
+    "size": "22 Oz.",
+    "category": "Frappeler",
+    "price": 220,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Cheesecake",
+    "baseName": "Cheesecake",
+    "size": "",
+    "category": "Tatlılar",
+    "price": 160,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Çikolatalı Pasta",
+    "baseName": "Çikolatalı Pasta",
+    "size": "",
+    "category": "Tatlılar",
+    "price": 155,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Brownie",
+    "baseName": "Brownie",
+    "size": "",
+    "category": "Tatlılar",
+    "price": 130,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "San Sebastian Cheesecake",
+    "baseName": "San Sebastian Cheesecake",
+    "size": "",
+    "category": "Tatlılar",
+    "price": 175,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Havuçlu Kek",
+    "baseName": "Havuçlu Kek",
+    "size": "",
+    "category": "Tatlılar",
+    "price": 135,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Kaşarlı Tost",
+    "baseName": "Kaşarlı Tost",
+    "size": "",
+    "category": "Yiyecekler",
+    "price": 140,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Tavuklu Sandviç",
+    "baseName": "Tavuklu Sandviç",
+    "size": "",
+    "category": "Yiyecekler",
+    "price": 175,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Peynirli Sandviç",
+    "baseName": "Peynirli Sandviç",
+    "size": "",
+    "category": "Yiyecekler",
+    "price": 155,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Kruvasan",
+    "baseName": "Kruvasan",
+    "size": "",
+    "category": "Yiyecekler",
+    "price": 95,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Peynirli Pizza",
+    "baseName": "Peynirli Pizza",
+    "size": "",
+    "category": "Pizzalar",
+    "price": 240,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  },
+  {
+    "name": "Sebzeli Pizza",
+    "baseName": "Sebzeli Pizza",
+    "size": "",
+    "category": "Pizzalar",
+    "price": 260,
+    "image": null,
+    "confirmed": false,
+    "visible": true
+  }
+]
