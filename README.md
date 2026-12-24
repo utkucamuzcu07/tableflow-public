@@ -1,81 +1,123 @@
+<div align="center">
+
+<img src="docs/favicon.svg" width="76" alt="TableFlow logosu">
+
 # TableFlow
 
-**Dijital menüyü keşfetmeyi ve işletmeyle iletişim kurmayı tek sayfada buluşturan web sitesi.**
+**Kafe ve restoranlar için dijital menü sitesi**
 
-Ziyaretçiler ürünleri kategorilere göre inceleyebilir, fiyat ve boyları görebilir, arama yapabilir ve iletişim formunu kullanabilir. Node.js sürümü menüyü ve gelen mesajları SQLite veritabanında tutar.
+Ziyaretçiler ürünleri, boyları ve fiyatları telefondan veya bilgisayardan inceler, işletmeye tek sayfadan ulaşır.
 
-## Site
+[![Canlı siteyi aç](https://img.shields.io/badge/Canlı_siteyi_aç-1d4235?style=for-the-badge)](https://tableflow-production-0c5999d1.up.railway.app/)
+[![Kasa demosunu dene](https://img.shields.io/badge/Kasa_demosunu_dene-a35d35?style=for-the-badge)](https://utkucamuzcu07.github.io/tableflow-public/demo/)
 
-[Canlı TableFlow sitesi](https://tableflow-production-0c5999d1.up.railway.app/) · [GitHub Pages sürümü](https://utkucamuzcu07.github.io/tableflow-public/) · [Masa ve kasa demosu](https://utkucamuzcu07.github.io/tableflow-public/demo/)
+<a href="https://tableflow-production-0c5999d1.up.railway.app/"><img src="docs/screenshots/web-desktop.png" alt="TableFlow ana sayfası, dijital menü ve ürün kategorileri" width="900"></a>
 
-Railway sürümünde menü ve iletişim kayıtları kalıcı SQLite diskinde tutulur. GitHub Pages sürümünde menü statik olarak yayımlanır ve iletişim formu ziyaretçinin e-posta uygulamasını açar. Yayın ve yönetim adımları [Railway rehberinde](site/DEPLOY.md) bulunur.
+</div>
 
-GitHub Pages bu depodaki son sürümü otomatik yayımlar. Railway ayrıca güncellenir, bu nedenle son değişiklikler orada daha geç görünebilir.
+## Öne çıkanlar
 
-## Özellikler
+- **Kolay gezinme:** Kategoriler, Türkçe karakterlere duyarsız arama ve boya göre değişen fiyatlar
+- **Her ekrana uygun:** Telefon, tablet ve bilgisayar için ayrı ayrı düzenlenen görünüm
+- **İletişim formu:** Mesajlar SQLite veritabanına kaydedilir, art arda gönderim sınırlandırılır
+- **Hafif altyapı:** Yalnızca Node.js ile çalışır, ek paket gerektirmez
 
-- Kategoriye göre süzme, Türkçe karakterlere duyarsız arama ve boya göre fiyat
-- Masaüstü ve mobil uyumlu tasarım
-- SQLite'a kaydedilen iletişim formu, ziyaretçi başına 10 dakikada en fazla 5 mesaj
-- Güvenlik başlıkları, gzip sıkıştırma ve ETag ile önbellek doğrulama
-- Ek paket gerektirmeyen Node.js sunucusu
+## Ekran görüntüleri
 
-## Yerelde çalıştırma
+<table>
+  <tr>
+    <th width="50%">Mobil menü</th>
+    <th width="50%">Masa QR kodu</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/web-mobile.png" alt="Telefonda TableFlow menüsü" height="420"></td>
+    <td align="center"><img src="docs/screenshots/table-qr.png" alt="Masaya özel QR kodu" width="320"></td>
+  </tr>
+  <tr>
+    <th>Müşteri ekranı</th>
+    <th>Kasa paneli</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/customer.png" alt="Masadan açılan müşteri menüsü"></td>
+    <td><img src="docs/screenshots/cashier.png" alt="Masalar, adisyon ve ödeme kaydı bulunan kasa paneli"></td>
+  </tr>
+</table>
 
-Node.js 24 veya üstü gerekir. Ek paket kurulumu gerekmez.
+## Projede neler var?
 
-    npm run site
+| Bölüm | Açıklama | Bağlantı |
+| --- | --- | --- |
+| **Menü sitesi** | Ürün menüsü ve iletişim formu | [Canlı site](https://tableflow-production-0c5999d1.up.railway.app/) · [Statik sürüm](https://utkucamuzcu07.github.io/tableflow-public/) |
+| **Masa ve kasa uygulaması** | QR ile masa menüsü, garson çağrısı, adisyon, ödeme kaydı ve gün sonu raporu | [Tarayıcı demosu](https://utkucamuzcu07.github.io/tableflow-public/demo/) |
 
-Site http://127.0.0.1:3000 adresinde açılır. Menü ve iletişim kayıtları varsayılan olarak `site/data/tableflow.sqlite` dosyasında tutulur. `DB_PATH` ve `PORT` ile konum ve port değiştirilebilir.
+Statik sürümde iletişim formu ziyaretçinin e-posta uygulamasını açar. Demodaki kayıtlar yalnızca kullanılan tarayıcıda tutulur. Menüdeki fiyatlar örnektir.
 
-## Menü ve iletişim kayıtları
+## Kurulum
 
-    node site/db.cjs menu menu-yedegi.json
-    node site/db.cjs import-menu menu-yedegi.json
-    node site/db.cjs contacts
+[Node.js](https://nodejs.org/) 24 veya üstü yeterlidir.
 
-İlk komut menüyü yeni bir JSON dosyasına kaydeder, dosya adı verilmezse ekrana yazar. İkinci komut menüyü günceller ve iletişim kayıtlarını korur. Üçüncü komut gelen mesajları listeler. Komutları sunucuyla aynı `DB_PATH` değeriyle çalıştırın.
+```bash
+git clone https://github.com/utkucamuzcu07/tableflow-public.git
+cd tableflow-public
+npm run site
+```
 
-Örnek menü fiyatları gösterim amaçlıdır. Gerçek fiyatlar içe aktarıldığında `site/public/index.html` içindeki `menu-notice` notunu güncelleyin. İletişim adresi `site/public/site-config.json` dosyasından düzenlenir.
+Site http://127.0.0.1:3000 adresinde açılır. Masa ve kasa uygulaması için `npm run site` yerine `npm start` kullanın:
 
-### Web sitesi görünümü
+- Müşteri ekranı: http://127.0.0.1:3000/?table=1
+- Personel ekranı: http://127.0.0.1:3000/?staff=1
 
-![Masaüstü web sitesi](docs/screenshots/web-desktop.png)
+Gerçek kullanımda personel şifresini `STAFF_PASSWORD` ortam değişkeniyle belirleyin.
 
-![Mobil web sitesi](docs/screenshots/web-mobile.png)
+<details>
+<summary><b>Menü ve mesaj yönetimi</b></summary>
 
-## Test ve yayın
+<br>
 
 | Komut | Ne yapar |
 | --- | --- |
-| `npm run test:site` | Sunucu, menü ve iletişim formu testleri |
-| `npm run test:browser` | Chrome ile masaüstü ve mobil arayüz testleri |
-| `npm test` | Masa ve kasa uygulamasının testleri |
+| `node site/db.cjs menu menu-yedegi.json` | Menüyü yeni bir dosyaya kaydeder |
+| `node site/db.cjs import-menu menu-yedegi.json` | Menüyü dosyadan günceller, mesajları korur |
+| `node site/db.cjs contacts` | Gelen mesajları listeler |
+
+Veritabanı varsayılan olarak `site/data/tableflow.sqlite` dosyasındadır. Konumu `DB_PATH`, portu `PORT` ile değiştirebilirsiniz. Komutları sunucuyla aynı `DB_PATH` değeriyle çalıştırın.
+
+Gerçek fiyatları girdikten sonra `site/public/index.html` içindeki `menu-notice` notunu kaldırın. İletişim adresi `site/public/site-config.json` dosyasındadır.
+
+</details>
+
+<details>
+<summary><b>Test ve derleme</b></summary>
+
+<br>
+
+| Komut | Ne yapar |
+| --- | --- |
+| `npm run test:site` | Sunucu, menü ve iletişim formunu test eder |
+| `npm run test:browser` | Siteyi Chrome'da masaüstü ve mobil boyutlarda test eder |
+| `npm test` | Masa ve kasa uygulamasını test eder |
 | `npm run build:site` | Statik siteyi `docs/` klasörüne üretir |
-| `npm run build:demo` | Masa ve kasa demosunu `docs/demo/` klasörüne üretir |
+| `npm run build:demo` | Kasa demosunu `docs/demo/` klasörüne üretir |
 
-Tarayıcı testi yerel Chrome ve geçici bir SQLite veritabanı kullanır. Chrome farklı konumdaysa `CHROME_PATH` değişkenini ayarlayın. `TABLEFLOW_URL` verilirse belirtilen sitede yalnızca okuma amaçlı tarayıcı akışları çalışır.
+Tarayıcı testi yerel Chrome'u kullanır, farklı konum için `CHROME_PATH` ayarlayın. `TABLEFLOW_URL` verilirse o adreste yalnızca okuma amaçlı testler çalışır.
 
-GitHub Pages `docs/` klasörünü yayımlar. `site/public/` veya kök dizindeki uygulama değiştiğinde ilgili derleme komutunu çalıştırıp çıktıyı da commit edin. SQLite kullanan sunucu için [yayın rehberi](site/DEPLOY.md) ve Dockerfile bulunur.
+</details>
 
-## Önceki uygulama
+<details>
+<summary><b>Proje yapısı ve yayın</b></summary>
 
-Masa, garson ve kasa akışlarını içeren yerel uygulamayı `npm start` ile çalıştırabilirsiniz. Müşteri ekranı http://127.0.0.1:3000/?table=1, personel ekranı http://127.0.0.1:3000/?staff=1 adresindedir. Gerçek kullanımda personel şifresini `STAFF_PASSWORD` ile belirleyin.
-
-![Müşteri menüsü](docs/screenshots/customer.png)
-
-![Kasa paneli](docs/screenshots/cashier.png)
-
-![Masa QR](docs/screenshots/table-qr.png)
-
-## Proje yapısı
+<br>
 
 | Yol | İçerik |
 | --- | --- |
-| `site/` | Web sitesi sunucusu, veritabanı ve arayüz |
-| `docs/` | GitHub Pages çıktısı |
+| `site/` | Menü sitesinin sunucusu, veritabanı ve arayüzü |
 | `server.cjs`, `app.js` | Masa ve kasa uygulaması |
+| `docs/` | GitHub Pages çıktısı |
 | `demo/`, `scripts/` | Demo kaynakları, derleme ve tarayıcı testi |
+
+GitHub Pages `docs/` klasöründen otomatik yayımlanır. Railway ayrıca güncellenir, adımlar [yayın rehberinde](site/DEPLOY.md) bulunur.
+
+</details>
 
 ## Lisans
 
