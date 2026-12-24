@@ -8,8 +8,8 @@
 
 Ziyaretçiler ürünleri, boyları ve fiyatları telefondan veya bilgisayardan inceler, işletmeye tek sayfadan ulaşır.
 
-[![Canlı siteyi aç](https://img.shields.io/badge/Canlı_siteyi_aç-1d4235?style=for-the-badge)](https://tableflow-production-0c5999d1.up.railway.app/)
-[![Kasa demosunu dene](https://img.shields.io/badge/Kasa_demosunu_dene-a35d35?style=for-the-badge)](https://utkucamuzcu07.github.io/tableflow-public/demo/)
+[![Canlı siteyi aç](https://img.shields.io/badge/CANLI_SİTEYİ_AÇ-1d4235?style=for-the-badge)](https://tableflow-production-0c5999d1.up.railway.app/)
+[![Kasa demosunu dene](https://img.shields.io/badge/KASA_DEMOSUNU_DENE-a35d35?style=for-the-badge)](https://utkucamuzcu07.github.io/tableflow-public/demo/)
 
 <a href="https://tableflow-production-0c5999d1.up.railway.app/"><img src="docs/screenshots/web-desktop.png" alt="TableFlow ana sayfası, dijital menü ve ürün kategorileri" width="900"></a>
 
