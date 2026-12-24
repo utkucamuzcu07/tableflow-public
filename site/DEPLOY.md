@@ -1,10 +1,24 @@
 # Railway üzerinde yayın
 
+Canlı site [TableFlow](https://tableflow-production-0c5999d1.up.railway.app/) adresindedir. Proje Railway üzerinde oluşturuldu ve SQLite için `/data` kalıcı diski bağlandı.
+
+## Mevcut yayını güncelleme
+
+Railway CLI ile oturum açtıktan sonra proje kökünde `railway up` çalıştırın. Mevcut servis ve ortamın seçili olduğunu kontrol edin. GitHub deposu henüz Railway GitHub entegrasyonuna bağlı değildir. GitHub'a yapılan değişiklikler kendiliğinden Railway'ye aktarılmaz.
+
+Mesajları görmek için Railway servisinde `DB_PATH=/data/tableflow.sqlite` ile `node site/db.cjs contacts` komutunu çalıştırın. Railway SSH erişimi yapılandırılmışsa bunu `railway ssh node site/db.cjs contacts` ile yapabilirsiniz. Bu komut ziyaretçi bilgilerini içerir, çıktısını herkese açık bir yere koymayın.
+
+Menüyü değiştirmek için sunucuda `node site/db.cjs menu` ile JSON dışa aktarın ve düzenlenen dosyayı `node site/db.cjs import-menu menu.json` ile içe aktarın. İletişim kayıtları korunur. Veritabanını düzenli olarak yedekleyin.
+
+Google Arama'da görünürlük için siteyi Google Search Console'a ekleyip `https://tableflow-production-0c5999d1.up.railway.app/sitemap.xml` adresini gönderin. İndekslenme süresi ve sonuçları Google'a bağlıdır.
+
+## Yeni kurulum
+
 Bu yapılandırma Node.js 24 ve SQLite kullanan tek örnekli bir web servisi içindir. Railway hesabı ve GitHub depo erişimi gerekir. Free planın aylık kullanım kredisi sınırlıdır, boşta çalışan servisler uyuyabilir ve kredi bittiğinde hizmet durur.
 
 ## Adımlar
 
-1. Railway'de **New Project → Deploy from GitHub Repo** ile `tableflow-public` deposunu seçin.
+1. Railway'de yeni proje oluşturup `tableflow-public` deposunu bağlayın veya proje kökünden `railway up --new` çalıştırın.
 2. Servise bir Volume ekleyip mount path değerini `/data` yapın. Veritabanı dosyasının kalıcı olması için bu adım gereklidir.
 3. Servis değişkenlerinde `DB_PATH=/data/tableflow.sqlite` ve `HOST=0.0.0.0` değerlerini kullanın. `PORT` Railway tarafından sağlanır.
 4. Servisin Dockerfile kullandığını kontrol edin. Komut `node site/server.cjs` şeklindedir.

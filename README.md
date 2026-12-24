@@ -6,9 +6,9 @@ Ziyaretçiler ürünleri kategorilere göre inceleyebilir, fiyat ve boyları gö
 
 ## Site
 
-[TableFlow web sitesi](https://utkucamuzcu07.github.io/tableflow-public/) · [Masa ve kasa demosu](https://utkucamuzcu07.github.io/tableflow-public/demo/)
+[Canlı TableFlow sitesi](https://tableflow-production-0c5999d1.up.railway.app/) · [GitHub Pages sürümü](https://utkucamuzcu07.github.io/tableflow-public/) · [Masa ve kasa demosu](https://utkucamuzcu07.github.io/tableflow-public/demo/)
 
-GitHub Pages sürümünde menü statik olarak yayımlanır ve iletişim formu ziyaretçinin e-posta uygulamasını açar. SQLite kayıtları, Node.js sunucusu çalıştırıldığında kullanılır. Kalıcı sunucu yayını için [Railway rehberine](site/DEPLOY.md) bakın.
+Railway sürümünde menü ve iletişim kayıtları kalıcı SQLite diskinde tutulur. GitHub Pages sürümünde menü statik olarak yayımlanır ve iletişim formu ziyaretçinin e-posta uygulamasını açar. Yayın ve yönetim adımları [Railway rehberinde](site/DEPLOY.md) bulunur.
 
 ## Yerelde çalıştırma
 

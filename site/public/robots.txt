@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tableflow-production-0c5999d1.up.railway.app/sitemap.xml
